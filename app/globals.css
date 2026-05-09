@@ -1,0 +1,179 @@
+@import "tailwindcss";
+
+@theme {
+  --color-app-bg: #f7f2ec;
+  --color-app-bg-soft: #fffaf4;
+  --color-surface-base: #fffdf9;
+  --color-surface-card: #ffffff;
+  --color-surface-elevated: #f2ebe3;
+  --color-border-soft: #dfd3c8;
+  --color-text-primary: #241f1f;
+  --color-text-secondary: #5d5350;
+  --color-text-muted: #857a72;
+  --color-mu-red: #da291c;
+  --color-mu-red-dark: #8f1d14;
+  --color-mu-red-soft: #f05a4f;
+  --color-success-muted: #17805d;
+  --color-warning-muted: #b67819;
+  --radius-card: 0.75rem;
+  --shadow-card: 0 18px 42px rgba(48, 36, 30, 0.08), 0 1px 0 rgba(255, 255, 255, 0.72);
+  --shadow-card-hover: 0 24px 54px rgba(48, 36, 30, 0.13), 0 1px 0 rgba(255, 255, 255, 0.78);
+}
+
+:root {
+  color-scheme: light;
+  --font-sans: "Pretendard Variable", "Pretendard", "SUIT Variable", "Noto Sans KR",
+    "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+}
+
+html,
+body {
+  min-height: 100%;
+  background:
+    linear-gradient(180deg, rgba(218, 41, 28, 0.1) 0, rgba(218, 41, 28, 0.025) 12rem, transparent 25rem),
+    linear-gradient(90deg, rgba(143, 29, 20, 0.055), transparent 34%, rgba(36, 31, 31, 0.035)),
+    #f7f2ec;
+}
+
+body {
+  position: relative;
+  overflow-x: hidden;
+  color: #241f1f;
+  font-family: var(--font-sans);
+  letter-spacing: 0;
+}
+
+body::before {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  content: "";
+  background:
+    linear-gradient(90deg, rgba(143, 29, 20, 0.055) 1px, transparent 1px),
+    linear-gradient(180deg, rgba(143, 29, 20, 0.04) 1px, transparent 1px);
+  background-size: 88px 88px;
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.4), transparent 58%);
+}
+
+body::after {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  content: "";
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.62), transparent 18rem);
+}
+
+.card-surface {
+  border: 1px solid rgba(223, 211, 200, 0.92);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(255, 252, 248, 0.94)),
+    #ffffff;
+  border-radius: var(--radius-card);
+  padding: 1.25rem;
+  box-shadow:
+    0 18px 42px rgba(48, 36, 30, 0.08),
+    0 1px 0 rgba(255, 255, 255, 0.72);
+}
+
+.interactive-card {
+  border: 1px solid rgba(223, 211, 200, 0.9);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.99), rgba(255, 252, 248, 0.94));
+  box-shadow:
+    0 14px 32px rgba(48, 36, 30, 0.07),
+    0 1px 0 rgba(255, 255, 255, 0.72);
+}
+
+.surface-tile {
+  border: 1px solid rgba(223, 211, 200, 0.88);
+  background: rgba(250, 246, 240, 0.9);
+}
+
+.primary-cta {
+  border: 1px solid rgba(143, 29, 20, 0.18);
+  background: linear-gradient(180deg, #da291c 0%, #b92218 100%);
+  color: #ffffff;
+  box-shadow: 0 14px 26px rgba(218, 41, 28, 0.22);
+}
+
+.secondary-action {
+  border: 1px solid rgba(223, 211, 200, 0.98);
+  background: rgba(255, 255, 255, 0.78);
+  color: #5d5350;
+}
+
+.secondary-action:hover {
+  border-color: rgba(218, 41, 28, 0.28);
+  background: rgba(255, 250, 244, 0.95);
+  color: #8f1d14;
+}
+
+.form-field {
+  border: 1px solid rgba(223, 211, 200, 0.95);
+  background: rgba(255, 255, 255, 0.92);
+  color: #241f1f;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.form-field::placeholder {
+  color: #9b8d84;
+}
+
+.form-field:focus {
+  border-color: rgba(218, 41, 28, 0.55);
+  box-shadow: 0 0 0 3px rgba(218, 41, 28, 0.11);
+}
+
+.focus-ring {
+  outline: none;
+}
+
+a,
+button {
+  transition:
+    color 160ms ease,
+    border-color 160ms ease,
+    background-color 160ms ease,
+    opacity 160ms ease,
+    transform 160ms ease,
+    box-shadow 160ms ease;
+}
+
+a:focus-visible,
+button:focus-visible,
+.focus-ring:focus-visible {
+  outline: 2px solid rgba(218, 41, 28, 0.72);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: rgba(218, 41, 28, 0.22);
+  color: #241f1f;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .interactive-card:hover {
+    border-color: rgba(218, 41, 28, 0.28);
+    transform: translateY(-2px);
+    box-shadow:
+      0 24px 54px rgba(48, 36, 30, 0.13),
+      0 1px 0 rgba(255, 255, 255, 0.78);
+  }
+}
+
+.interactive-card:active {
+  transform: translateY(1px) scale(0.995);
+}
+
+@media (min-width: 640px) {
+  .card-surface {
+    padding: 1.5rem;
+  }
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #cdbfb4 #f7f2ec;
+}
